@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Sangeet Pathshala – Drums</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300;1,600&family=Syne:wght@400;700;800&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{--gold:#C9A84C;--gold2:rgba(201,168,76,.18);--ink:#04090A;--deep:#080F10;--card:#0E1A1C;--white:#fff;--off:rgba(255,255,255,.55);--serif:'Cormorant Garamond',serif;--sans:'Syne',sans-serif}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--ink);color:var(--white);overflow-x:hidden;cursor:none}
+#cd,#cr{position:fixed;top:0;left:0;pointer-events:none;z-index:99999;border-radius:50%;transform:translate(-50%,-50%)}
+#cd{width:6px;height:6px;background:var(--gold)}
+#cr{width:32px;height:32px;border:1px solid rgba(201,168,76,.45);transition:width .2s,height .2s,border-color .2s}
+#cr.big{width:50px;height:50px;border-color:var(--gold)}
+#nav{position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;align-items:center;justify-content:space-between;padding:20px 64px;transition:all .4s;border-bottom:1px solid transparent}
+#nav.solid{background:rgba(4,9,10,.92);backdrop-filter:blur(20px);padding:13px 64px;border-color:var(--gold2)}
+.nlogo{font-family:var(--serif);font-size:1.35rem;font-weight:600;color:var(--white);text-decoration:none}.nlogo span{color:var(--gold)}
+.nlinks{display:flex;gap:32px}
+.nlinks a{font-size:.73rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--off);text-decoration:none;transition:color .2s}
+.nlinks a:hover,.nlinks a.on{color:var(--gold)}
+.nenroll{font-size:.7rem;letter-spacing:2px;text-transform:uppercase;background:var(--gold);color:var(--ink);padding:10px 24px;text-decoration:none;font-weight:700;transition:opacity .2s}
+.nenroll:hover{opacity:.8}
+.nham{display:none;flex-direction:column;gap:5px;cursor:pointer}.nham span{display:block;width:22px;height:1.5px;background:var(--gold)}
+.mobn{display:none;flex-direction:column;position:fixed;inset:0;background:var(--ink);z-index:999;padding:100px 48px;gap:28px;transform:translateX(100%);transition:transform .4s cubic-bezier(.77,0,.175,1)}
+.mobn.open{transform:translateX(0)}
+.mobn a{font-family:var(--serif);font-size:2.8rem;font-style:italic;color:rgba(255,255,255,.7);text-decoration:none}.mobn a:hover{color:var(--gold)}
+.hr{width:100%;height:1px;background:linear-gradient(to right,transparent,var(--gold2),transparent);position:relative;z-index:1}
+.phero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding-top:80px}
+.phero-wrap{width:100%;max-width:1320px;margin:0 auto;padding:0 64px;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;z-index:2;position:relative}
+.phero-back{font-size:.68rem;letter-spacing:4px;text-transform:uppercase;color:var(--gold);text-decoration:none;display:inline-flex;align-items:center;gap:8px;margin-bottom:28px;opacity:.8;transition:opacity .2s}
+.phero-back:hover{opacity:1}
+.phero-tag{font-size:.65rem;letter-spacing:5px;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
+.phero-h1{font-family:var(--serif);font-size:clamp(3.5rem,7vw,7rem);font-weight:300;line-height:.95;letter-spacing:-1px}
+.phero-h1 em{font-style:italic;color:var(--gold);display:block}
+.phero-h1 strong{font-weight:600;display:block}
+.phero-desc{margin-top:24px;color:var(--off);line-height:1.85;font-size:1.02rem;max-width:480px}
+.phero-tags{display:flex;gap:10px;margin-top:28px;flex-wrap:wrap}
+.ptag{font-size:.65rem;letter-spacing:2px;text-transform:uppercase;border:1px solid var(--gold2);color:var(--gold);padding:7px 16px}
+.phero-cta{display:inline-block;margin-top:36px;font-size:.75rem;letter-spacing:2px;text-transform:uppercase;background:var(--gold);color:var(--ink);padding:15px 36px;text-decoration:none;font-weight:700;transition:opacity .2s,transform .2s}
+.phero-cta:hover{opacity:.85;transform:translateY(-2px)}
+.canvas-wrap{position:relative;width:100%;height:580px}
+#instrCanvas{width:100%;height:100%;display:block}
+.c3d-label{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);font-family:var(--serif);font-size:.75rem;font-style:italic;color:rgba(201,168,76,.45);letter-spacing:3px;text-transform:uppercase;pointer-events:none;white-space:nowrap}
+.drag-hint{position:absolute;top:14px;right:14px;font-size:.58rem;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.2);pointer-events:none}
+.dsec{padding:100px 0;background:var(--deep);position:relative;z-index:1}
+.dwrap{width:100%;max-width:1320px;margin:0 auto;padding:0 64px}
+.slbl{font-size:.65rem;letter-spacing:5px;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.stitle{font-family:var(--serif);font-size:clamp(2rem,4vw,3.2rem);font-weight:300;line-height:1.1}
+.stitle em{font-style:italic;color:var(--gold)}
+.d2col{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.desc-body p{color:var(--off);line-height:1.85;margin-top:16px;font-size:1.02rem}
+.dbox{background:var(--card);border:1px solid var(--gold2)}
+.ditem{padding:22px 30px;border-bottom:1px solid var(--gold2);display:flex;align-items:flex-start;gap:18px}
+.ditem:last-child{border-bottom:none}
+.ditem-icon{font-size:1.35rem;flex-shrink:0;margin-top:2px}
+.ditem-body strong{display:block;font-size:.66rem;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.ditem-body p{color:var(--off);font-size:.93rem;line-height:1.6}
+footer{padding:28px 64px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--gold2);position:relative;z-index:1}
+footer p{font-size:.67rem;letter-spacing:1.5px;color:rgba(255,255,255,.28)}
+.flinks{display:flex;gap:24px}
+.flinks a{font-size:.67rem;color:rgba(255,255,255,.28);text-decoration:none;transition:color .2s}
+.flinks a:hover{color:var(--gold)}
+.rv{opacity:0;transform:translateY(36px);transition:opacity .8s,transform .8s}
+.rv.vis{opacity:1;transform:translateY(0)}
+@keyframes fu{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.phero-back,.phero-tag{opacity:0;animation:fu .6s .2s forwards}
+.phero-h1{opacity:0;animation:fu .8s .4s forwards}
+.phero-desc{opacity:0;animation:fu .6s .6s forwards}
+.phero-tags{opacity:0;animation:fu .6s .75s forwards}
+.phero-cta{opacity:0;animation:fu .6s .9s forwards}
+.canvas-wrap{opacity:0;animation:fu .9s .3s forwards}
+@media(max-width:1024px){.phero-wrap{grid-template-columns:1fr;gap:40px}.canvas-wrap{height:400px}.d2col{grid-template-columns:1fr}}
+@media(max-width:768px){#nav{padding:14px 24px}#nav.solid{padding:10px 24px}.nlinks,.nenroll{display:none}.nham{display:flex}.mobn{display:flex}.phero-wrap,.dwrap{padding:0 24px}.canvas-wrap{height:320px}footer{flex-direction:column;gap:10px;padding:24px}}
+</style>
+</head>
+<body>
+<div id="cd"></div><div id="cr"></div>
+<nav id="nav">
+  <a href="index.html" class="nlogo">Sangeet <span>Pathshala</span></a>
+  <div class="nlinks">
+    <a href="index.html">Home</a><a href="index.html#about">About</a>
+    <a href="index.html#courses" class="on">Courses</a><a href="index.html#team">Instructors</a><a href="contact.html">Contact</a>
+  </div>
+  <a href="contact.html" class="nenroll">Enroll Now</a>
+  <div class="nham" id="ham" onclick="toggleM()"><span></span><span></span><span></span></div>
+</nav>
+<div class="mobn" id="mobn">
+  <a href="index.html" onclick="closeM()">Home</a>
+  <a href="index.html#courses" onclick="closeM()">Courses</a>
+  <a href="contact.html" onclick="closeM()">Enroll</a>
+</div>
+
+<section class="phero">
+  <div class="phero-wrap">
+    <div>
+      <a href="index.html#courses" class="phero-back">← Back to Courses</a>
+      <p class="phero-tag">Course Overview</p>
+      <h1 class="phero-h1"><em>Drums</em><strong>Mastery</strong></h1>
+      <p class="phero-desc">Build solid rhythm, timing, and coordination from the ground up. Students learn technique, drum notation, and live band performance. From rock to jazz to Nepali folk.</p>
+      <div class="phero-tags"><span class="ptag">All Levels</span><span class="ptag">Live Performance</span><span class="ptag">Multiple Styles</span></div>
+      <a href="contact.html" class="phero-cta">Enroll Now</a>
+    </div>
+    <div class="canvas-wrap">
+      <img src="drums.jpg" alt="Drums" style="width:100%;height:100%;object-fit:cover;border-radius:4px">
+      <div class="c3d-label">🥁 Drums</div>
+    </div>
+  </div>
+</section>
+<div class="hr"></div>
+
+<section class="dsec">
+  <div class="dwrap">
+    <div class="d2col">
+      <div class="rv">
+        <p class="slbl">What You'll Learn</p>
+        <h2 class="stitle">Course <em>Details</em></h2>
+        <div class="desc-body">
+          <p>From basic rudiments and beat patterns to advanced polyrhythms and double-bass techniques. Students learn to read drum notation, play to a click track, and perform confidently on stage.</p>
+          <p>Styles include rock, jazz, pop, and traditional Nepali folk rhythms — giving students a rich and versatile musical vocabulary.</p>
+        </div>
+      </div>
+      <div class="dbox rv">
+        <div class="ditem"><div class="ditem-icon">👨‍🏫</div><div class="ditem-body"><strong>Instructors</strong><p>Aayush Tiwari, Parasa Thapa Magar</p></div></div>
+        <div class="ditem"><div class="ditem-icon">🎯</div><div class="ditem-body"><strong>Levels</strong><p>Beginner, Intermediate, Advanced</p></div></div>
+        <div class="ditem"><div class="ditem-icon">🥁</div><div class="ditem-body"><strong>Styles</strong><p>Rock, Jazz, Pop, Nepali Folk</p></div></div>
+        <div class="ditem"><div class="ditem-icon">💰</div><div class="ditem-body"><strong>Fee Options</strong><p>Monthly & Quarterly</p></div></div>
+        <div class="ditem"><div class="ditem-icon">📅</div><div class="ditem-body"><strong>Batch</strong><p>Regular batches — contact us to join</p></div></div>
+        <div class="ditem"><div class="ditem-icon">📍</div><div class="ditem-body"><strong>Location</strong><p>Kathmandu, Nepal</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Sangeet Pathshala · All Rights Reserved</p>
+  <div class="flinks"><a href="index.html#about">About</a><a href="index.html#courses">Courses</a><a href="index.html#team">Instructors</a><a href="contact.html">Contact</a></div>
+</footer>
+
+<script>
+  const cd=document.getElementById('cd'),cr=document.getElementById('cr');
+  let cmx=0,cmy=0,crx=0,cry=0;
+  document.addEventListener('mousemove',e=>{cmx=e.clientX;cmy=e.clientY;cd.style.transform=`translate(calc(${cmx}px - 50%),calc(${cmy}px - 50%))`},{passive:true});
+  (function loop(){crx+=(cmx-crx)*0.12;cry+=(cmy-cry)*0.12;cr.style.transform=`translate(calc(${crx}px - 50%),calc(${cry}px - 50%))`;requestAnimationFrame(loop)})();
+  document.addEventListener('mouseleave',()=>{cd.style.opacity=0;cr.style.opacity=0});
+  document.addEventListener('mouseenter',()=>{cd.style.opacity=1;cr.style.opacity=1});
+  document.querySelectorAll('a,button').forEach(el=>{el.addEventListener('mouseenter',()=>cr.classList.add('big'));el.addEventListener('mouseleave',()=>cr.classList.remove('big'))});
+  window.addEventListener('scroll',()=>{document.getElementById('nav').classList.toggle('solid',scrollY>60)},{passive:true});
+  function toggleM(){document.getElementById('mobn').classList.toggle('open')}
+  function closeM(){document.getElementById('mobn').classList.remove('open')}
+  const io=new IntersectionObserver(entries=>{entries.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('vis'),i*100);io.unobserve(e.target)}});},{threshold:0.1});
+  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+</script>
+</body>
+</html>
